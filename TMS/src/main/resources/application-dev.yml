@@ -1,0 +1,77 @@
+server:
+  port: 9200
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    config-url: /v3/api-docs/swagger-config
+    url: /v3/api-docs
+
+spring:
+  application:
+    name: auth-service
+
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tls_auth?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Kolkata
+        generate_statistics: false
+
+
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: rimglobaltest@gmail.com
+    password: hxgnnzeigzzsvqjo
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+
+mail:
+  status: true
+  from: rimglobaltest@gmail.com     
+
+#logging:
+#  level:
+#    org.hibernate.SQL: debug
+#    org.hibernate.orm.jdbc.bind: trace
+jwt:
+  secret: VERY_STRONG_SECRET_256_BIT_CHANGE_12345678901234567890
+  access:
+    exp: 900000
+  refresh:
+    exp: 604800000
+
+logging:
+  level:
+    org.hibernate.engine.jdbc.env.internal: ERROR
+    org.hibernate.orm.connections.pooling: ERROR
+    
+
+
+
+
+
